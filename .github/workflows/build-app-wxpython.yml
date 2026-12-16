@@ -54,14 +54,15 @@ jobs:
         run: |
           PY311="/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
           $PY311 -m pip install --upgrade pip
-          $PY311 -m pip install -r requirements.txt packaging "wxPython==4.2.2" "numpy==1.26.4"
+          $PY311 -m pip install -r requirements.txt packaging "wxPython==4.2.2"
 
       - name: Force Universal2 Wheels
         run: |
           PY311="/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
           $PY311 -m pip uninstall -y charset-normalizer wxPython numpy
-          $PY311 -m pip download --no-deps --platform macosx_10_9_universal2 --only-binary=:all: charset-normalizer "numpy==1.26.4"
+          $PY311 -m pip download --no-deps --platform macosx_10_9_universal2 --only-binary=:all: charset-normalizer
           $PY311 -m pip download --no-deps --platform macosx_10_10_universal2 --only-binary=:all: "wxPython==4.2.2"
+          $PY311 -m pip download --no-deps --platform macosx_14_0_universal2 --only-binary=:all: "numpy<2.3"
           $PY311 -m pip install --no-deps ./*universal2.whl
 
       - name: Prepare Assets (--prepare-assets)
