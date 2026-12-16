@@ -52,14 +52,17 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install --upgrade pip
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -r requirements.txt packaging
+          PY311="/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
+          $PY311 -m pip install --upgrade pip
+          $PY311 -m pip install -r requirements.txt packaging "wxPython==4.2.2"
 
-      - name: Force Universal2 charset for Python
+      - name: Force Universal2 Wheels
         run: |
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip uninstall -y charset_normalizer
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip download --platform macosx_10_9_universal2 --only-binary=:all: charset-normalizer
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install charset_normalizer-*-macosx_10_9_universal2.whl
+          PY311="/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
+          $PY311 -m pip uninstall -y charset-normalizer wxPython
+          $PY311 -m pip download --platform macosx_10_9_universal2 --only-binary=:all: charset-normalizer
+          $PY311 -m pip download --platform macosx_10_10_universal2 --only-binary=:all: "wxPython==4.2.2"
+          $PY311 -m pip install charset_normalizer-*-macosx_10_9_universal2.whl wxPython-*-macosx_10_10_universal2.whl
 
       - name: Prepare Assets (--prepare-assets)
         run: >
